@@ -15,10 +15,5 @@ export const sendResponse = (
     data,
   };
   res.writeHead(statusCode, { "content-type": "application/json" });
-  res.end(
-    JSON.stringify({
-      message: "product retrive succesfully",
-      data: products,
-    }),
-  );
+  res.end(JSON.stringify(response));
 };

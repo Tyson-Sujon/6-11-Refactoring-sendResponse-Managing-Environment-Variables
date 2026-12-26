@@ -4,6 +4,7 @@ import { IncomingMessage, ServerResponse } from "http";
 import { createProduct, productService } from "../service/product.service";
 import type { Iproduct } from "../types/product";
 import { bodyParser } from "../utils/parseBody";
+import { sendResponse } from "../utils/sendResponse";
 
 const productController = async (req: IncomingMessage, res: ServerResponse) => {
   // /product -> GET, POST, PUT
@@ -34,13 +35,12 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
     // ];
 
     const products = productService();
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(
-      JSON.stringify({
-        message: "product retrive succesfully",
-        data: products,
-      }),
-    );
+
+    try {
+      sendResponse(res, true, 200, "product retrive succesfully", products);
+    } catch (error) {
+      sendResponse(res, true, 500, "Internal Server Error");
+    }
   } else if (method === "GET" && id !== null) {
     const products = productService(); // [{},{},{}]
     const product = products.find((p: Iproduct) => p.id === id);
