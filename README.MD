@@ -41,11 +41,8 @@ To run typescript in node js: npm i tsx
 
 ## **STARTED TUTORIALS:**
 
-6-5: Reading Files With fs module
+6-11: Refactoring-sendResponse-Managing-Environment-Variables
 
-
-
-
-
-import fs from "fs";
+for install & use env
+npm i dotenv
 
