@@ -43,6 +43,6 @@ To run typescript in node js: npm i tsx
 
 6-11: Refactoring-sendResponse-Managing-Environment-Variables
 
-for install & use env
+for install & use env:
 npm i dotenv
 
