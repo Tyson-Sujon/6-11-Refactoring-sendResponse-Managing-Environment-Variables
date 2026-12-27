@@ -42,27 +42,25 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
       sendResponse(res, true, 500, "Internal Server Error");
     }
   } else if (method === "GET" && id !== null) {
-    const products = productService(); // [{},{},{}]
-    const product = products.find((p: Iproduct) => p.id === id);
-    // console.log(product);
+    try {
+      const products = productService(); // [{},{},{}]
+      const product = products.find((p: Iproduct) => p.id === id);
+      // console.log(product);
 
-    if (!product) {
-      res.writeHead(404, { "content-type": "application/json" }); //404 is created CURD number
+      if (!product) {
+        return sendResponse(res, false, 404, "product not found!");
+      }
+
+      res.writeHead(200, { "content-type": "application/json" });
       res.end(
         JSON.stringify({
-          message: "product not found by get method",
-          // data: newProduct,
+          message: "product retrive succesfully",
+          data: product,
         }),
       );
+    } catch (error) {
+      sendResponse(res, true, 500, "Internal Server Error");
     }
-
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(
-      JSON.stringify({
-        message: "product retrive succesfully",
-        data: product,
-      }),
-    );
   } else if (method === "POST" && url === "/products") {
     // "abcd" => "a", "b", "c", "d" => "abc"
     const body = await bodyParser(req);
@@ -146,3 +144,5 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
   }
 };
 export default productController;
+
+// 5:47
